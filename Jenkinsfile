@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         KUBE_NAMESPACE = 'jenkins'
-        DEPLOYMENT_NAME = 'nginx-deployment'
+        DEPLOYMENT_NAME = 'nginx-deployment1'
         IMAGE = 'nginx:latest'
         KUBE_API_SERVER = 'https://192.168.3.20:6443' // Replace with actual API server
         KUBE_TOKEN = credentials('jenkins-secret')     // Jenkins credential ID
@@ -52,11 +52,11 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: nginx
+      app: nginx1
   template:
     metadata:
       labels:
-        app: nginx
+        app: nginx1
     spec:
       containers:
       - name: nginx
